@@ -8,6 +8,7 @@ import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import java.util.ArrayList;
@@ -49,12 +50,12 @@ public class Robot {
             return motors;
         }
 
-        List<DcMotor> setupDrivingMotors() {
-            List<DcMotor> motors = new ArrayList<>();
+        List<DcMotorEx> setupDrivingMotors() {
+            List<DcMotorEx> motors = new ArrayList<>();
             for (int i = 0; i < Constants.DIVE_MOTOR_COUNT; i++) {
                 Constants.MOTOR_CONFIGS motorData = Constants.MOTOR_CONFIG[i];
-                if (motors.size() <= i) motors.add(i, this.op.hardwareMap.dcMotor.get(motorData.NAME));
-                else motors.set(i, this.op.hardwareMap.dcMotor.get(motorData.NAME));
+                if (motors.size() <= i) motors.add(i, this.op.hardwareMap.get(DcMotorEx.class, motorData.NAME));
+                else motors.set(i, this.op.hardwareMap.get(DcMotorEx.class, motorData.NAME));
                 motors.get(i).setMode(motorData.RUN_MODE);
                 motors.get(i).setZeroPowerBehavior(motorData.BRAKE_MODE);
                 motors.get(i).setDirection(motorData.DIRECTION);
@@ -129,7 +130,7 @@ public class Robot {
     private final Pinpoint pinpointSub;
 
     //List Of Driving Motors
-    volatile List<DcMotor> drivingMotors;
+    volatile List<DcMotorEx> drivingMotors;
 
     //List Of Utility Motors
     volatile List<DcMotor> utilMotors;
@@ -262,7 +263,7 @@ public class Robot {
 
 
     //Actual Getters
-    public List<DcMotor> getDrivingMotors(){return this.drivingMotors;}
+    public List<DcMotorEx> getDrivingMotors(){return this.drivingMotors;}
 
     public List<DcMotor> getUtilMotors(){return this.utilMotors;}
     public GoBildaPinpointDriver getPinpoint(){return this.pinpoint;}

@@ -7,6 +7,7 @@ import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 
 import java.util.List;
@@ -54,6 +55,24 @@ public class RobotUtil {
         //So we can set their power directly
         for(int i = 0; i < Constants.DIVE_MOTOR_COUNT; i++){
             robot.drivingMotors.get(i).setPower(powers[i]);
+        }
+    }
+
+    public void setVelocity(double FL, double BL, double FR, double BR){
+        setVelocity(AngleUnit.RADIANS, FL, BL, FR, BR);
+    }
+    public void setVelocity(AngleUnit unit, double FL, double BL, double FR, double BR){
+        double[] speeds = new double[]{FL, BL, FR, BR};
+        for(int i = 0; i<Constants.DIVE_MOTOR_COUNT; i++) {
+            robot.drivingMotors.get(i).setVelocity(speeds[i], unit);
+        }
+    }
+    public void setVelocity(double[] speeds){
+        setVelocity(AngleUnit.RADIANS, speeds);
+    }
+    public void setVelocity(AngleUnit unit, double[] speeds){
+        for(int i = 0; i < Constants.DIVE_MOTOR_COUNT; i++){
+            robot.drivingMotors.get(i).setVelocity(speeds[i], unit);
         }
     }
 

@@ -28,6 +28,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
@@ -69,7 +70,7 @@ public class OffSeasonPrototype1I extends OpMode {
     volatile LLResult result;
     private Robot robot;
     private RobotUtil calc;
-    private List<DcMotor> motors;
+    private List<DcMotorEx> motors;
     Servo servo;
     private byte servoData = 0x00;
     @Override
@@ -179,6 +180,7 @@ public class OffSeasonPrototype1I extends OpMode {
         locatorRunning=false;
     }
     @SuppressWarnings("unused")
+    @Deprecated
     private void runCamera(){
         while (locatorRunning) {
             result = robot.updateLimelight();

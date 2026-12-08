@@ -17,7 +17,7 @@ import java.util.List;
  * <h4><u>IN A MINUTE!</u></h4>
  * <br>
  * Makes sure that all of your data can be found in one place, which is located right here<br>
- * V2.0 Made Motor Configs into an Array rather than an ArrayList, also reworked how it was set up
+ * V3.0 Changed Motor types
  */
 public final class Constants {
     public final static class tolerances{
@@ -91,10 +91,10 @@ public final class Constants {
     //All motors should be in order FL, BL, FR, BR, Intake, Transfer, Shoot
     private static final String[] MOTORS = {"fl", "bl", "fr", "br", "intake", "transfer", "shoot"};
     private static final List<DcMotor.RunMode> RUN_TYPES = List.of(
-    /* FL */DcMotor.RunMode.RUN_WITHOUT_ENCODER,
-    /* BL */DcMotor.RunMode.RUN_WITHOUT_ENCODER,
-    /* FR */DcMotor.RunMode.RUN_WITHOUT_ENCODER,
-    /* BR */DcMotor.RunMode.RUN_WITHOUT_ENCODER,
+    /* FL */DcMotor.RunMode.RUN_USING_ENCODER,
+    /* BL */DcMotor.RunMode.RUN_USING_ENCODER,
+    /* FR */DcMotor.RunMode.RUN_USING_ENCODER,
+    /* BR */DcMotor.RunMode.RUN_USING_ENCODER,
 /* Intake */DcMotor.RunMode.RUN_WITHOUT_ENCODER,
 /*Transfer*/DcMotor.RunMode.RUN_WITHOUT_ENCODER,
 /* Shoots */DcMotor.RunMode.RUN_WITHOUT_ENCODER
