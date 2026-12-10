@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.opModes;
 
+import androidx.annotation.NonNull;
 import androidx.core.math.MathUtils;
 
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
@@ -18,10 +19,6 @@ public class GuitarSigma extends OpMode {
     private DcMotor Intake;
     private DcMotor Transfer;
     private DcMotorEx Shoot;
-    private DcMotor fl;
-    private DcMotor bl;
-    private DcMotor fr;
-    private DcMotor br;
     private Servo servo;
     private GoBildaPinpointDriver pinpoint;
     //private float frcHeading;
@@ -39,6 +36,7 @@ public class GuitarSigma extends OpMode {
         //frcHeading = (float)pinpoint.getHeading(Constants.unit.AU);
         Intake = robot.getUtilMotors().get(0);
         Transfer = robot.getUtilMotors().get(1);
+        if(!(robot.getUtilMotors().get(2) instanceof DcMotorEx))throw new MonkeyBusiness("Problem with Shoot Motor");
         Shoot = (DcMotorEx) robot.getUtilMotors().get(2);
         servo = robot.getServo();
         //frcHeading =(float)pinpoint.getHeading(Constants.unit.AU);
@@ -72,27 +70,39 @@ public class GuitarSigma extends OpMode {
 
         speedMult = 0.5f + MathUtils.clamp(gamepad1.right_stick_x, -0.4f, 5f);
         //float roboYaw = AngleUnit.RADIANS.fromUnit(Constants.unit.AU, frcHeading);
-        float y = - (gamepad1.a?(gamepad1.b?0:1):gamepad1.b?-1:0);
-        float x = 1.1f * (gamepad1.x?(gamepad1.y?0:-1):gamepad1.y?1:0);
-        float rx = (gamepad1.dpad_down?(gamepad1.dpad_up?0:-1):gamepad1.dpad_up?1:0);
-        //float x =(float) (lx * Math.cos(roboYaw) + ly * Math.sin(roboYaw));
-        //float y =(float) (ly * Math.cos(roboYaw) - lx * Math.sin(roboYaw));
-
-        float FL = (y + x + rx) * speedMult;
-        float BL = (y - x + rx) * speedMult;
-        float FR = (y - x - rx) * speedMult;
-        float BR = (y + x - rx) * speedMult;
-        float max = Math.max(Math.max(Math.abs(FL),Math.abs(BL)),Math.max(Math.abs(FR),Math.abs(BR)));
-        if(max>1){
-            FL/=max;
-            BL/=max;
-            FR/=max;
-            BR/=max;
-        }
-        calc.setPowers(FL, BL, FR, BR);
+        double[] speeds = getSpeeds();
+        for(int i = 0; i < speeds.length; i++)speeds[i]*=2*Math.PI;
+        for(int i = 0; i < speeds.length; i++)speeds[i]*=60;
+        calc.setVelocity(speeds);
         telemetry.addData("Position: ", calc.getPosition());
         telemetry.addData("Servo Position: ", servo.getPosition());
     }
+
+    @NonNull
+    private double[] getSpeeds() {
+        float y =  (gamepad1.a?(gamepad1.b?0:1):gamepad1.b?-1:0);
+        float x = - 1.1f * (gamepad1.x?(gamepad1.y?0:-1):gamepad1.y?1:0);
+        float rx = - (gamepad1.dpad_down?(gamepad1.dpad_up?0:-1):gamepad1.dpad_up?1:0);
+        //float x =(float) (lx * Math.cos(roboYaw) + ly * Math.sin(roboYaw));
+        //float y =(float) (ly * Math.cos(roboYaw) - lx * Math.sin(roboYaw));
+
+        double FL = (y + x + rx) * speedMult;
+        double BL = (y - x + rx) * speedMult;
+        double FR = (y - x - rx) * speedMult;
+        double BR = (y + x - rx) * speedMult;
+        if(y==0&&x==0&&rx==0){
+            return new double[]{
+                    -1/120.0,
+                    1/120.0,
+                    -1/120.0,
+                    1/120.0
+            };
+        }
+        return new double[]{
+                FL, BL, FR, BR
+        };
+    }
+
     private float getTargetVelocity(){
         float targetRPM = (defaultRPM + (gamepad2.right_stick_x*100));
 

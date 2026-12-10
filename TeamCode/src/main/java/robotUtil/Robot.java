@@ -41,7 +41,8 @@ public class Robot {
             int DMC = Constants.DIVE_MOTOR_COUNT;
             for(int i = DMC; i < Constants.MOTOR_CONFIG.length; i++){
                 Constants.MOTOR_CONFIGS motorData = Constants.MOTOR_CONFIG[i];
-                if(motors.size()<=i-DMC)motors.add(i-DMC, this.op.hardwareMap.dcMotor.get(motorData.NAME));
+                if(motorData.NAME.equals("shoot"))motors.add(i-DMC, this.op.hardwareMap.get(DcMotorEx.class, motorData.NAME));
+                else if(motors.size()<=i-DMC)motors.add(i-DMC, this.op.hardwareMap.dcMotor.get(motorData.NAME));
                 else motors.set(i-DMC, this.op.hardwareMap.dcMotor.get(motorData.NAME));
                 motors.get(i-DMC).setMode(motorData.RUN_MODE);
                 motors.get(i-DMC).setZeroPowerBehavior(motorData.BRAKE_MODE);

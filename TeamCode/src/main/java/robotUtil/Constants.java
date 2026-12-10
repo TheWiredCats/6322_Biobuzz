@@ -97,7 +97,7 @@ public final class Constants {
     /* BR */DcMotor.RunMode.RUN_USING_ENCODER,
 /* Intake */DcMotor.RunMode.RUN_WITHOUT_ENCODER,
 /*Transfer*/DcMotor.RunMode.RUN_WITHOUT_ENCODER,
-/* Shoots */DcMotor.RunMode.RUN_WITHOUT_ENCODER
+/* Shoots */DcMotor.RunMode.RUN_USING_ENCODER
     );
     private static final List<DcMotor.ZeroPowerBehavior> BRAKE_MODES = List.of(
     /* FL */DcMotor.ZeroPowerBehavior.BRAKE,
