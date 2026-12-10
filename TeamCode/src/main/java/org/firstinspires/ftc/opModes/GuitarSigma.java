@@ -7,7 +7,6 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import robotUtil.*;
@@ -29,7 +28,7 @@ public class GuitarSigma extends OpMode {
     private float speedMult = 0.8f;
     private RobotUtil calc;
     int defaultRPM = 3500;
-    int targetVelocity = (int) getTargetVelocity();
+    private float targetVelocity;
     //doin bit flag stuff
     byte servoData = 0;
     @Override
@@ -47,7 +46,7 @@ public class GuitarSigma extends OpMode {
     @Override
     public void start(){
         speedMult = 0.5f + MathUtils.clamp(gamepad1.right_stick_x, -0.4f, 5f);
-        targetVelocity = (int) getTargetVelocity();
+        targetVelocity = getTargetVelocity();
         try{
             Thread.sleep(250);
         }catch (InterruptedException ignored){}
@@ -61,7 +60,7 @@ public class GuitarSigma extends OpMode {
         pinpoint.update();
         //frcHeading += gamepad1.back?-frcHeading:
         // AngleUnit.normalizeDegrees((float) pinpoint.getHeading(Constants.unit.AU.getUnnormalized())-temp);
-        targetVelocity = (int) getTargetVelocity();
+        targetVelocity = getTargetVelocity();
         Intake.setPower(gamepad2.a?1:gamepad2.x?-1:0);
         Transfer.setPower(gamepad2.b?1:gamepad2.y?-1:0);
         Shoot.setVelocity(targetVelocity*(gamepad2.dpad_down?1:gamepad2.dpad_up?-1:0));
@@ -95,9 +94,8 @@ public class GuitarSigma extends OpMode {
         telemetry.addData("Servo Position: ", servo.getPosition());
     }
     private float getTargetVelocity(){
-        int targetRPM = (int) (defaultRPM + (gamepad2.right_stick_x*100));
+        float targetRPM = (defaultRPM + (gamepad2.right_stick_x*100));
 
-        return ((float) targetRPM /60)*28;
-
+        return (targetRPM /60)*28;
     }
 }
